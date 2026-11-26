@@ -15,6 +15,7 @@ import { esc } from "./core/text.js";
 import { RARITY, TOYS, toyById } from "./core/toys.js";
 import { sharedDefs, themeOf, toyIcon } from "./ui/art.js";
 import { isMuted, setMuted, sfx } from "./ui/audio.js";
+import { icon } from "./ui/icons.js";
 import { drawStage, machineX, mountStage, popText, sparkle } from "./ui/stage.js";
 import { load, loadRaw, remove, save } from "./ui/storage.js";
 
@@ -67,12 +68,12 @@ function renderHome() {
   const name = progress.name;
   const saved = restore(loadRaw("round"));
   $("greeting").innerHTML = `Chào <b>${esc(progress.name || "bạn")}</b> · <span class="chip">${esc(titleFor(progress))}</span>
-    <span class="chip">⭐ ${totalStars(progress)}/${CABINETS.length * 3}</span>
-    <span class="chip">🧸 ${collected(progress)}/${TOYS.length}</span>`;
+    <span class="chip">${icon("star", 14)}${totalStars(progress)}/${CABINETS.length * 3}</span>
+    <span class="chip">${icon("toy", 14)}${collected(progress)}/${TOYS.length}</span>`;
   $("name-input").value = name;
   $("resume").innerHTML = saved
-    ? `<div class="resume"><span>Ván đang dở ở <b>${esc(cabinetById(saved.cabinetId).name)}</b> · 🪙 ${saved.coins} · ⭐ ${saved.score}</span>
-        <button class="btn primary" id="resume-btn">▶ Chơi tiếp</button></div>`
+    ? `<div class="resume"><span>Ván đang dở ở <b>${esc(cabinetById(saved.cabinetId).name)}</b> · ${icon("coin", 14)} ${saved.coins} · ${icon("star", 14)} ${saved.score}</span>
+        <button class="btn primary" id="resume-btn">${icon("play")}Chơi tiếp</button></div>`
     : "";
   if (saved) $("resume-btn").onclick = () => startGame(saved.cabinetId, saved);
   renderEventStrip();
@@ -89,11 +90,11 @@ function renderHome() {
         <h3>${esc(cab.name)}</h3>
         <p>${esc(cab.tagline)}</p>
         <div class="cab-meta">
-          <span>🪙 ${cab.coins} xu</span><span>🦾 Càng ${Math.round(cab.power * 100)}%</span>
+          <span>${icon("coin", 14)}${cab.coins} xu</span><span>${icon("claw", 14)}Càng ${Math.round(cab.power * 100)}%</span>
           ${best ? `<span>${stars(best.stars)} ${best.score} điểm</span>` : `<span class="muted">Chưa chơi</span>`}
         </div>
       </div>
-      ${open ? "" : `<div class="lock">🔒 Cần 1 sao ở máy trước</div>`}
+      ${open ? "" : `<div class="lock">${icon("lock", 14)}Cần 1 sao ở máy trước</div>`}
     </button>`;
   }).join("");
   for (const b of document.querySelectorAll(".cab-card:not(.locked)")) {
@@ -115,9 +116,9 @@ function renderEventStrip() {
       <div class="ev-text">
         <b>Sự kiện sắp tới: ${esc(next.event.name)}</b>
         <span>${esc(dateLabel(next))} · ${esc(countdownLabel(next))}</span>
-        <small>${skin ? `Phông nền đang bật: ${skin.event.icon} ${esc(skin.event.name)}${backdrop === "auto" ? " (tự động)" : ""}` : "Phông nền sự kiện đang tắt"}</small>
+        <small>${skin ? `Phông nền đang bật: ${esc(skin.event.name)}${backdrop === "auto" ? " (tự động)" : ""}` : "Phông nền sự kiện đang tắt"}</small>
       </div>
-      <button class="btn primary" id="event-btn">🎉 ${skin ? "Đổi phông nền" : "Thêm phông sự kiện"}</button>
+      <button class="btn primary" id="event-btn">${skin ? "Đổi phông nền" : "Thêm phông sự kiện"}</button>
     </div>`;
   $("event-btn").onclick = pickBackdrop;
 }
@@ -136,12 +137,12 @@ function pickBackdrop() {
       <span class="ev-swatch" aria-hidden="true">${icon}</span>
       <span class="ev-label"><b>${esc(title)}</b><small>${esc(sub)}</small></span>
     </button>`;
-  openModal(`<h2>🎉 Phông nền sự kiện</h2>
+  openModal(`<h2>Phông nền sự kiện</h2>
     <p class="muted">Trang trí máy gắp theo ngày lễ. Thú bông và luật chơi vẫn giữ nguyên.</p>
     <div class="ev-list">
-      ${option("auto", "✨", "Tự động: sự kiện sắp tới", next ? `Bây giờ là ${next.event.name} · ${dateLabel(next)}` : "", next?.event.theme)}
+      ${option("auto", icon("auto", 20), "Tự động: sự kiện sắp tới", next ? `Bây giờ là ${next.event.name} · ${dateLabel(next)}` : "", next?.event.theme)}
       ${list.map((o) => option(o.event.id, o.event.icon, o.event.name, `${dateLabel(o)} · ${countdownLabel(o)}`, o.event.theme)).join("")}
-      ${option("off", "🚫", "Tắt phông nền", "Dùng trang trí gốc của từng máy")}
+      ${option("off", icon("off", 20), "Tắt phông nền", "Dùng trang trí gốc của từng máy")}
     </div>
     <div class="actions"><button class="btn" id="ev-close">Đóng</button></div>`);
   const done = () => {
@@ -161,7 +162,7 @@ function pickBackdrop() {
       save("backdrop", backdrop);
       const skin = currentSkin();
       done();
-      toast(skin ? `Đã treo phông ${skin.event.icon} ${skin.event.name}!` : "Đã tắt phông nền sự kiện.", skin ? "good" : "");
+      toast(skin ? `Đã treo phông ${skin.event.name}` : "Đã tắt phông nền sự kiện", skin ? "good" : "");
     };
   }
   $("ev-close").onclick = done;
@@ -198,8 +199,8 @@ function startGame(cabinetId, resumed = null) {
   keys = { left: false, right: false };
   closeModal();
   updateHud();
-  if (!resumed) toast(skin ? `${skin.event.icon} ${skin.event.banner}! Di chuyển càng và bấm THẢ.` : "Bỏ xu rồi! Di chuyển càng và bấm THẢ.");
-  else toast("Chào mừng trở lại, ván chơi vẫn còn nguyên.");
+  if (!resumed) toast(skin ? `${skin.event.banner}. Di chuyển càng và bấm Thả` : "Bỏ xu rồi. Di chuyển càng và bấm Thả");
+  else toast("Chào mừng trở lại, ván chơi vẫn còn nguyên");
   loop();
 }
 
@@ -275,7 +276,7 @@ function updateHud() {
   }
   if (!aiming) lastTick = -1;
   $("drop-btn").disabled = !canDrop(game);
-  $("drop-btn").textContent = aiming ? "THẢ" : phaseLabel(c.phase);
+  $("drop-btn").textContent = aiming ? "Thả" : phaseLabel(c.phase);
 }
 
 function phaseLabel(phase) {
@@ -310,24 +311,24 @@ function finish() {
   const bonus = sum.score - toyPoints;
   if (sum.stars) sfx.fanfare();
   openModal(`
-    <h2>${sum.cleared ? "Sạch máy! 🎉" : sum.stars ? "Hết xu rồi!" : "Tiếc quá!"}</h2>
+    <h2>${sum.cleared ? "Sạch máy" : sum.stars ? "Hết xu rồi" : "Tiếc quá"}</h2>
     <p class="muted">${esc(progress.name || "Bạn")} chơi ở ${esc(cab.name)}</p>
     <div class="big-stars">${stars(sum.stars)}</div>
-    <div class="final-score">${sum.score} <small>điểm</small>${result.newBest && sum.score ? `<span class="badge">Kỷ lục mới!</span>` : ""}</div>
+    <div class="final-score">${sum.score} <small>điểm</small>${result.newBest && sum.score ? `<span class="badge">Kỷ lục mới</span>` : ""}</div>
     <div class="caught">${sum.caught.length
       ? sum.caught.map((id) => `<span class="caught-toy${result.newToys.includes(id) ? " new" : ""}">${toyIcon(toyById(id), { size: 56 })}</span>`).join("")
-      : `<p class="muted">Chưa gắp được bé nào. Thử canh càng thật giữa nhé!</p>`}</div>
+      : `<p class="muted">Chưa gắp được bé nào. Thử canh càng thật giữa nhé.</p>`}</div>
     <ul class="breakdown">
-      <li><span>🧸 Thú gắp được (${sum.caught.length})</span><b>${toyPoints}</b></li>
-      <li><span>🎁 Thưởng (may mắn, gắp đôi, sạch máy)</span><b>${bonus}</b></li>
-      <li><span>🔥 Combo dài nhất</span><b>${sum.bestCombo}</b></li>
-      <li><span>🎯 Mốc sao</span><b>${cab.targets.join(" / ")}</b></li>
+      <li><span>${icon("toy")}Thú gắp được (${sum.caught.length})</span><b>${toyPoints}</b></li>
+      <li><span>${icon("gift")}Thưởng (may mắn, gắp đôi, sạch máy)</span><b>${bonus}</b></li>
+      <li><span>${icon("flame")}Combo dài nhất</span><b>${sum.bestCombo}</b></li>
+      <li><span>${icon("target")}Mốc sao</span><b>${cab.targets.join(" / ")}</b></li>
     </ul>
-    ${result.newToys.length ? `<p class="good">Mở khóa ${result.newToys.length} bé mới trong Bộ sưu tập!</p>` : ""}
-    ${unlockedNext ? `<p class="good">🔓 Đã mở máy mới: <b>${esc(nextCab.name)}</b></p>` : ""}
+    ${result.newToys.length ? `<p class="good">Mở khóa ${result.newToys.length} bé mới trong Bộ sưu tập</p>` : ""}
+    ${unlockedNext ? `<p class="good unlocked">${icon("unlock")}Đã mở máy mới: <b>${esc(nextCab.name)}</b></p>` : ""}
     <div class="actions">
-      <button class="btn primary" id="again-btn">🪙 Chơi lại</button>
-      ${nextCab && isUnlocked(progress, index + 1) ? `<button class="btn" id="next-btn">Máy tiếp theo →</button>` : ""}
+      <button class="btn primary" id="again-btn">Chơi lại</button>
+      ${nextCab && isUnlocked(progress, index + 1) ? `<button class="btn" id="next-btn">Máy tiếp theo</button>` : ""}
       <button class="btn" id="home-btn2">Trang chủ</button>
     </div>`);
   $("again-btn").onclick = () => startGame(cab.id);
@@ -346,7 +347,7 @@ function pause() {
   openModal(`<h2>Tạm dừng</h2>
     <p class="muted">Ván chơi đã được lưu. Đóng trang rồi quay lại vẫn chơi tiếp được.</p>
     <div class="actions">
-      <button class="btn primary" id="unpause-btn">▶ Tiếp tục</button>
+      <button class="btn primary" id="unpause-btn">${icon("play")}Tiếp tục</button>
       <button class="btn" id="quit-btn">Về trang chủ</button>
     </div>`);
   $("unpause-btn").onclick = resume;
@@ -401,14 +402,14 @@ function toast(text, cls = "") {
 function howTo() {
   openModal(`<h2>Cách chơi</h2>
     <ol class="howto">
-      <li><b>Ngắm.</b> Di chuyển càng bằng ◀ ▶, phím ← →, hoặc kéo/chạm lên kính máy. Vạch chấm cho biết càng sẽ rơi ở đâu.</li>
-      <li><b>Thả.</b> Bấm THẢ (hoặc Space). Mỗi lần thả tốn 1 xu. Có ${AIM_TIME} giây để ngắm, hết giờ càng tự thả.</li>
+      <li><b>Ngắm.</b> Di chuyển càng bằng hai nút trái phải, phím ← →, hoặc kéo/chạm lên kính máy. Vạch chấm cho biết càng sẽ rơi ở đâu.</li>
+      <li><b>Thả.</b> Bấm Thả (hoặc Space). Mỗi lần thả tốn 1 xu. Có ${AIM_TIME} giây để ngắm, hết giờ càng tự thả.</li>
       <li><b>Canh giữa.</b> Càng gắp chắc nhất khi rơi đúng giữa thú bông. Thú bị đè bên dưới, thú nặng và vải trơn khó gắp hơn.</li>
       <li><b>Đừng để càng lắc.</b> Thả khi càng đang đung đưa sẽ lệch, và càng lắc mạnh khi về máng có thể làm thú văng ra.</li>
       <li><b>Điểm.</b> Thường 10 · Hiếm 25 · Quý 60 · Huyền thoại 150. Gắp trúng liên tiếp nhân combo tới ×3. Gắp đôi +${BONUS.double}, thú tự lăn vào máng +${BONUS.lucky}, sạch máy +${BONUS.clear} và +${BONUS.coin} mỗi xu còn lại.</li>
       <li><b>Sao.</b> Mỗi máy có ba mốc điểm. Một sao sẽ mở máy tiếp theo.</li>
     </ol>
-    <div class="actions"><button class="btn primary" id="ok-btn">Đã hiểu!</button></div>`);
+    <div class="actions"><button class="btn primary" id="ok-btn">Đã hiểu</button></div>`);
   $("ok-btn").onclick = closeModal;
   $("ok-btn").focus();
 }
@@ -429,7 +430,7 @@ $("event-hud-btn").onclick = pickBackdrop;
 $("drop-btn").onclick = doDrop;
 
 function syncSound() {
-  $("sound-btn").textContent = isMuted() ? "🔇" : "🔊";
+  $("sound-btn").innerHTML = icon(isMuted() ? "mute" : "volume", 18);
   $("sound-btn").setAttribute("aria-pressed", String(!isMuted()));
 }
 $("sound-btn").onclick = () => {
@@ -438,6 +439,7 @@ $("sound-btn").onclick = () => {
   syncSound();
 };
 syncSound();
+for (const slot of document.querySelectorAll("i[data-icon]")) slot.outerHTML = icon(slot.dataset.icon, slot.closest(".icon-btn, .ctrl") ? 20 : 16);
 
 for (const [id, side] of [["left-btn", "left"], ["right-btn", "right"]]) {
   const b = $(id);

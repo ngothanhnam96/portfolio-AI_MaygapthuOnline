@@ -14,7 +14,7 @@
     <section id="home" class="screen">
       <header class="brand">
         <h1><span class="neon-word">Gắp</span> <span class="neon-word alt">Thú</span></h1>
-        <p>Máy gắp thú bông góc chợ đêm. Canh càng, bỏ xu, mang thú về nhà!</p>
+        <p>Máy gắp thú bông góc chợ đêm. Canh càng, bỏ xu, mang thú về nhà.</p>
       </header>
       <div class="player-row">
         <p id="greeting" class="greeting"></p>
@@ -26,40 +26,40 @@
       <div id="event-strip"></div>
       <div id="cabinets" class="cabinets"></div>
       <div class="home-actions">
-        <button class="btn" id="book-btn">📒 Bộ sưu tập</button>
-        <button class="btn" id="howto-btn">❓ Cách chơi</button>
+        <button class="btn" id="book-btn"><i data-icon="book"></i>Bộ sưu tập</button>
+        <button class="btn" id="howto-btn"><i data-icon="help"></i>Cách chơi</button>
       </div>
       <footer class="foot">Vẽ hoàn toàn bằng SVG, âm thanh tổng hợp bằng WebAudio. Không cần cài đặt.</footer>
     </section>
 
     <section id="play" class="screen" hidden>
       <div class="hud">
-        <button class="icon-btn" id="back-btn" aria-label="Về trang chủ">←</button>
+        <button class="icon-btn" id="back-btn" aria-label="Về trang chủ"><i data-icon="back"></i></button>
         <strong id="hud-name" class="hud-name"></strong>
-        <span class="hud-item" title="Xu còn lại">🪙 <b id="hud-coins">0</b></span>
-        <span class="hud-item" title="Điểm">⭐ <b id="hud-score">0</b></span>
-        <span class="hud-item" title="Combo cho lần gắp trúng tiếp theo">🔥 <b id="hud-combo">×1</b></span>
-        <span class="hud-item" title="Thời gian ngắm">⏱ <b id="hud-time">15s</b></span>
-        <button class="icon-btn" id="event-hud-btn" aria-label="Phông nền sự kiện" title="Phông nền sự kiện">🎉</button>
-        <button class="icon-btn" id="pause-btn" aria-label="Tạm dừng">⏸</button>
-        <button class="icon-btn" id="sound-btn" aria-label="Âm thanh">🔊</button>
+        <span class="hud-item" title="Xu còn lại"><i data-icon="coin"></i><b id="hud-coins">0</b></span>
+        <span class="hud-item" title="Điểm"><i data-icon="star"></i><b id="hud-score">0</b></span>
+        <span class="hud-item" title="Combo cho lần gắp trúng tiếp theo"><i data-icon="flame"></i><b id="hud-combo">×1</b></span>
+        <span class="hud-item" title="Thời gian ngắm"><i data-icon="timer"></i><b id="hud-time">15s</b></span>
+        <button class="icon-btn" id="event-hud-btn" aria-label="Phông nền sự kiện" title="Phông nền sự kiện"><i data-icon="calendar"></i></button>
+        <button class="icon-btn" id="pause-btn" aria-label="Tạm dừng"><i data-icon="pause"></i></button>
+        <button class="icon-btn" id="sound-btn" aria-label="Âm thanh"><i data-icon="volume"></i></button>
       </div>
       <div class="machine">
         <svg id="stage" role="img" aria-label="Máy gắp thú. Kéo hoặc chạm để di chuyển càng."></svg>
         <div id="toast" class="toast" role="status" aria-live="polite"></div>
       </div>
       <div class="controls">
-        <button class="ctrl" id="left-btn" aria-label="Sang trái">◀</button>
-        <button class="ctrl drop" id="drop-btn">THẢ</button>
-        <button class="ctrl" id="right-btn" aria-label="Sang phải">▶</button>
+        <button class="ctrl" id="left-btn" aria-label="Sang trái"><i data-icon="left"></i></button>
+        <button class="ctrl drop" id="drop-btn">Thả</button>
+        <button class="ctrl" id="right-btn" aria-label="Sang phải"><i data-icon="right"></i></button>
       </div>
       <p class="keys-hint">← → để di chuyển · Space để thả · P để tạm dừng</p>
     </section>
 
     <section id="book" class="screen" hidden>
       <div class="book-head">
-        <button class="icon-btn" id="book-back" aria-label="Quay lại">←</button>
-        <h2>📒 Bộ sưu tập <span id="book-count"></span></h2>
+        <button class="icon-btn" id="book-back" aria-label="Quay lại"><i data-icon="back"></i></button>
+        <h2>Bộ sưu tập <span id="book-count"></span></h2>
       </div>
       <div id="book-grid" class="book-grid"></div>
     </section>

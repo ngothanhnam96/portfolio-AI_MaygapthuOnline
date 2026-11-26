@@ -43,7 +43,7 @@ the chick is tiny, the elephant is heavy, and the satin carp slips.
   - +100 for emptying the machine, plus 20 for every coin left.
 - **Collection book (Bộ sưu tập):** every toy you win is kept with a count and a short blurb.
   Toys you have not won show as silhouettes.
-- **Controls:** on-screen ◀ THẢ ▶ buttons, the arrow keys and Space, or drag on the glass. A
+- **Controls:** on-screen left, Thả and right buttons, the arrow keys and Space, or drag on the glass. A
   dotted guide shows where the claw will land, and you have 15 s to aim each coin.
 - **Saving:** best score and stars per machine, the collection and your name are saved.
   Leaving mid-round saves the exact state, mid-swing included, and the home screen offers
