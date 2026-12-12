@@ -440,6 +440,28 @@ export function cabinetFront(cab, skin = null) {
     <text x="${BOX.width / 2}" y="-12" text-anchor="middle" font-size="22" font-weight="800" fill="${t.neon}" class="neon-text" font-family="system-ui, sans-serif">${cab.name.toUpperCase()}</text>`;
 }
 
+/**
+ * The claw's lamp: a cone of light from the head down to the floor and a pool where it lands, so the
+ * player can see what the claw is over. Drawn above the toys, additive. `beamPath` is pure.
+ */
+export function beamPath(tipX, tipY, floor = BOX.floor) {
+  const top = Math.min(tipY, floor - 20);
+  const spread = 14 + (floor - top) * 0.13;
+  const f1 = (n) => Math.round(n * 10) / 10;
+  return `M${f1(tipX - 7)} ${f1(top)} L${f1(tipX + 7)} ${f1(top)} L${f1(tipX + spread)} ${floor} L${f1(tipX - spread)} ${floor} Z`;
+}
+
+export function beamSvg() {
+  return `<defs>
+      <linearGradient id="gt-beam-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6" stop-opacity=".34"/><stop offset="1" stop-color="#fff6d6" stop-opacity=".04"/></linearGradient>
+      <radialGradient id="gt-pool-g"><stop offset="0" stop-color="#fff2c4" stop-opacity=".5"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="gt-lamp" style="mix-blend-mode:screen" pointer-events="none">
+      <path id="gt-beam" d="" fill="url(#gt-beam-g)"/>
+      <ellipse id="gt-pool" cx="0" cy="${BOX.floor - 3}" rx="46" ry="9" fill="url(#gt-pool-g)"/>
+    </g>`;
+}
+
 /** The claw, drawn around its grab point (0, 0). The fingers turn with `open`. */
 export function clawSvg() {
   const finger = `<path d="M0 0 C-3 8 -12 14 -12 24 C-12 30 -6 34 -2 31 C-6 28 -7 22 -3 14 C0 9 3 5 2 0Z" fill="url(#gt-metal)" stroke="#4a5266" stroke-width="1"/>`;

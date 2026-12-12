@@ -104,3 +104,9 @@ Ported from the standalone Gắp Thú game: glass shading and light streaks over
 a ring of chasing marquee bulbs in the neon colour (the event skin's colour when one is on),
 a soft contact shadow under each plush, and the cabinet's neon spilling onto the room behind it
 (the black box round the stage is gone). Reduced motion stops the chase.
+
+## Second pass (ported from Gắp Thú)
+
+- **Claw lamp**: a soft additive cone and floor pool follow the claw (`beamPath`, `beamSvg` in `src/ui/art.js`), brighter while aiming.
+- **Result card**: confetti for 2+ stars (`src/ui/confetti.js`), stars pop in, caught toys stagger in.
+- **Locked machines** keep their colours (dimmed, not grey).

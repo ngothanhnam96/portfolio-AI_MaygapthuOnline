@@ -90,3 +90,18 @@ test("the cabinet front has glass shading and chasing bulbs, with prefixed ids t
     for (const id of ids) assert.ok(id.startsWith("gt-"), id);
   }
 });
+test("the claw's lamp is a well-formed cone that stays inside the machine and widens downwards", async () => {
+  const { beamPath, beamSvg } = await import("../src/ui/art.js");
+  const { BOX } = await import("../src/core/physics.js");
+  assertWellFormed(beamSvg(), assert, "beam");
+  const ids = idsIn(beamSvg());
+  for (const ref of refsIn(beamSvg())) assert.ok(ids.includes(ref), ref);
+  for (const y of [30, 200, 450, 495, 600]) {
+    const d = beamPath(200, y);
+    assert.ok(!/NaN|undefined/.test(d));
+    const nums = d.match(/-?\d+(\.\d+)?/g).map(Number);
+    assert.ok(Math.max(...nums.filter((_, i) => i % 2 === 1)) <= BOX.floor, "never below the floor");
+  }
+  const wide = (d) => { const n = d.match(/-?\d+(\.\d+)?/g).map(Number); return n[4] - n[6]; };
+  assert.ok(wide(beamPath(200, 50)) > wide(beamPath(200, 400)), "a higher lamp throws a wider pool");
+});

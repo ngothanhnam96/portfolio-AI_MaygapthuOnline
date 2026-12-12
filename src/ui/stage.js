@@ -4,7 +4,7 @@ import { cabinetById } from "../core/cabinets.js";
 import { tipOf } from "../core/game.js";
 import { BOX } from "../core/physics.js";
 import { toyById } from "../core/toys.js";
-import { TOY_SCALE, cabinetBack, cabinetFront, clawSvg } from "./art.js";
+import { TOY_SCALE, beamPath, beamSvg, cabinetBack, cabinetFront, clawSvg } from "./art.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const deg = (rad) => (rad * 180) / Math.PI;
@@ -21,6 +21,7 @@ export function mountStage(svg, game, skin = null) {
   svg.innerHTML = `${cabinetBack(cab, skin)}
     <line id="gt-guide" x1="0" y1="0" x2="0" y2="${BOX.floor}" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-dasharray="4 7"/>
     <g id="gt-toys">${toys}</g>
+    ${beamSvg()}
     ${clawSvg()}
     ${cabinetFront(cab, skin)}
     <g id="gt-fx"></g>`;
@@ -34,6 +35,8 @@ export function mountStage(svg, game, skin = null) {
     right: svg.querySelector("#gt-finger-r"),
     guide: svg.querySelector("#gt-guide"),
     fx: svg.querySelector("#gt-fx"),
+    beam: svg.querySelector("#gt-beam"),
+    pool: svg.querySelector("#gt-pool"),
   };
   drawStage(view, game);
   return view;
@@ -62,6 +65,9 @@ export function drawStage(view, game) {
   const a = f(8 - c.open * 36);
   view.left.setAttribute("transform", `translate(0 -22) rotate(${a})`);
   view.right.setAttribute("transform", `translate(0 -22) scale(-1 1) rotate(${a})`);
+  view.beam.setAttribute("d", beamPath(tip.x, tip.y + 14));
+  view.pool.setAttribute("cx", f(tip.x));
+  view.pool.setAttribute("opacity", c.phase === "aim" ? "1" : "0.55");
   const aiming = c.phase === "aim";
   view.guide.style.display = aiming ? "" : "none";
   if (aiming) {

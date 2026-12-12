@@ -1,6 +1,7 @@
 // Screens, input and the game loop. The rules live in src/core; this file only wires them
 // to the page.
 
+import { confettiHtml } from "./ui/confetti.js";
 import { CABINETS, cabinetById } from "./core/cabinets.js";
 import {
   countdownLabel, dateLabel, dayNumber, eventById, nextEvent, resolveBackdrop, today, upcoming,
@@ -311,12 +312,13 @@ function finish() {
   const bonus = sum.score - toyPoints;
   if (sum.stars) sfx.fanfare();
   openModal(`
+    ${sum.stars >= 2 ? confettiHtml(sum.score | 0, sum.stars === 3 ? 44 : 20) : ""}
     <h2>${sum.cleared ? "Sạch máy" : sum.stars ? "Hết xu rồi" : "Tiếc quá"}</h2>
     <p class="muted">${esc(progress.name || "Bạn")} chơi ở ${esc(cab.name)}</p>
     <div class="big-stars">${stars(sum.stars)}</div>
     <div class="final-score">${sum.score} <small>điểm</small>${result.newBest && sum.score ? `<span class="badge">Kỷ lục mới</span>` : ""}</div>
     <div class="caught">${sum.caught.length
-      ? sum.caught.map((id) => `<span class="caught-toy${result.newToys.includes(id) ? " new" : ""}">${toyIcon(toyById(id), { size: 56 })}</span>`).join("")
+      ? sum.caught.map((id, i) => `<span class="caught-toy${result.newToys.includes(id) ? " new" : ""}" style="--i:${Math.min(i, 12)}">${toyIcon(toyById(id), { size: 56 })}</span>`).join("")
       : `<p class="muted">Chưa gắp được bé nào. Thử canh càng thật giữa nhé.</p>`}</div>
     <ul class="breakdown">
       <li><span>${icon("toy")}Thú gắp được (${sum.caught.length})</span><b>${toyPoints}</b></li>

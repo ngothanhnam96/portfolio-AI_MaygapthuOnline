@@ -103,7 +103,8 @@ b, strong { font-weight: 600; }
 .cab-info p { margin: 4px 0 12px; color: #e2dbf5; font-size: 14px; min-height: 40px; }
 .cab-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: #d8d0ee; font-variant-numeric: tabular-nums; }
 .cab-meta > span { display: inline-flex; align-items: center; gap: 4px; }
-.cab-card.locked { filter: grayscale(.85) brightness(.6); cursor: not-allowed; }
+/* A locked machine keeps its colours (dimmed, not grey), so what is ahead looks worth earning. */
+.cab-card.locked { filter: grayscale(.45) brightness(.72); cursor: not-allowed; }
 .lock { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px; background: rgba(0, 0, 0, .7); }
 
 .stars { color: #ffd84a; letter-spacing: 1px; }
@@ -239,6 +240,21 @@ b, strong { font-weight: 600; }
   box-shadow: 0 24px 56px #0009; animation: pop-in .25s var(--ease);
 }
 @keyframes pop-in { from { transform: translateY(8px); opacity: 0; } }
+.modal-card { position: relative; }
+.modal-card > :not(.confetti) { position: relative; z-index: 1; }
+/* Scraps burst up from behind the stars, then tumble down the card and are gone. */
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; border-radius: inherit; }
+.confetti i { position: absolute; top: 130px; opacity: 0; animation: confetti 2.4s cubic-bezier(0.2, 0.7, 0.4, 1) both; }
+@keyframes confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  8% { opacity: 1; }
+  25% { transform: translate(calc(var(--dx) * 0.5), -80px) rotate(calc(var(--r) * 0.4)); opacity: 1; }
+  100% { transform: translate(var(--dx), 480px) rotate(var(--r)); opacity: 0; }
+}
+.big-stars .stars { display: inline-block; animation: starsIn .6s var(--ease) both; }
+@keyframes starsIn { from { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.15); } }
+.caught-toy { display: inline-block; animation: toyIn .45s var(--ease) both; animation-delay: calc(.25s + var(--i, 0) * .08s); }
+@keyframes toyIn { from { transform: translateY(14px) scale(.4); opacity: 0; } 65% { transform: translateY(-4px) scale(1.12); } }
 .modal-card h2 { margin: 0 0 4px; font-weight: 600; }
 .big-stars { font-size: 48px; margin: 8px 0; }
 .final-score { font-size: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
