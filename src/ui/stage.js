@@ -15,7 +15,7 @@ export function mountStage(svg, game, skin = null) {
   const cab = cabinetById(game.cabinetId);
   const toys = game.bodies.map((b, i) => {
     const s = b.r * TOY_SCALE;
-    return `<g class="toy" data-i="${i}"><use href="#gt-toy-${b.toy}" x="${-s}" y="${-s}" width="${2 * s}" height="${2 * s}"/></g>`;
+    return `<g class="toy" data-i="${i}"><ellipse cx="0" cy="${f(b.r * 0.82)}" rx="${f(b.r * 0.85)}" ry="${f(b.r * 0.2)}" fill="#000" opacity=".3"/><use href="#gt-toy-${b.toy}" x="${-s}" y="${-s}" width="${2 * s}" height="${2 * s}"/></g>`;
   }).join("");
   svg.setAttribute("viewBox", `-16 -48 ${BOX.width + 32} ${BOX.floor + 120}`);
   svg.innerHTML = `${cabinetBack(cab, skin)}

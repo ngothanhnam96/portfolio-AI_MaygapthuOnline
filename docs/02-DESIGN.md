@@ -97,3 +97,10 @@ down. Each machine has its own back wall and decor, a glass sheen, a neon frame 
 - Tiệm Game Phố Cũ: pixel neon;
 - Đêm Trung Thu: the moon and star lanterns;
 - Phiên Chợ Tết: apricot blossoms and red envelopes.
+
+## Visual polish pass
+
+Ported from the standalone Gắp Thú game: glass shading and light streaks over the cabinet front,
+a ring of chasing marquee bulbs in the neon colour (the event skin's colour when one is on),
+a soft contact shadow under each plush, and the cabinet's neon spilling onto the room behind it
+(the black box round the stage is gone). Reduced motion stops the chase.

@@ -79,3 +79,14 @@ test("every machine holds known toys, and every toy lives in at least one machin
   }
   for (const toy of TOYS) assert.ok(everywhere.has(toy.id), `${toy.id} is in no machine`);
 });
+
+test("the cabinet front has glass shading and chasing bulbs, with prefixed ids that resolve", () => {
+  for (const cab of CABINETS) {
+    const front = cabinetFront(cab);
+    assertWellFormed(front, assert, `${cab.id} front`);
+    assert.ok((front.match(/class="chase"/g) || []).length >= 40, "a ring of bulbs");
+    const ids = idsIn(front);
+    assert.equal(new Set(ids).size, ids.length);
+    for (const id of ids) assert.ok(id.startsWith("gt-"), id);
+  }
+});

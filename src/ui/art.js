@@ -390,6 +390,37 @@ export function cabinetBack(cab, skin = null) {
     <rect x="0" y="${BOX.floor - 2}" width="${BOX.divider}" height="8" fill="#05040a"/>`;
 }
 
+/** Reflections and shading on the glass: a bevel of shadow inside the frame, two streaks of light. */
+export function glassSvg() {
+  const { width: w, floor: h } = BOX;
+  return `<defs>
+      <linearGradient id="gt-edge-l" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gt-edge-r" x1="1" x2="0"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gt-edge-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+      <linearGradient id="gt-streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g pointer-events="none">
+      <rect x="0" y="0" width="26" height="${h}" fill="url(#gt-edge-l)"/>
+      <rect x="${w - 26}" y="0" width="26" height="${h}" fill="url(#gt-edge-r)"/>
+      <rect x="0" y="0" width="${w}" height="40" fill="url(#gt-edge-t)"/>
+      <path d="M70 0 H118 L${118 - 150} ${h} H${70 - 150} Z" fill="url(#gt-streak)" transform="translate(150 0)"/>
+      <path d="M150 0 H168 L${168 - 150} ${h} H${150 - 150} Z" fill="url(#gt-streak)" transform="translate(230 0)" opacity=".7"/>
+      <rect x="1" y="1" width="${w - 2}" height="${h - 2}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+    </g>`;
+}
+
+/** Chasing bulbs around the marquee frame, in the cabinet's neon colour. */
+export function marqueeBulbs(t) {
+  const x0 = -12, x1 = BOX.width + 12, y0 = -44, y1 = BOX.floor + 68;
+  const pts = [];
+  for (let x = x0 + 14; x <= x1 - 14; x += 28) pts.push([x, y0]);
+  for (let y = y0 + 28; y <= y1 - 14; y += 28) pts.push([x1, y]);
+  for (let x = x1 - 14; x >= x0 + 14; x -= 28) pts.push([x, y1]);
+  for (let y = y1 - 28; y >= y0 + 28; y -= 28) pts.push([x0, y]);
+  return `<g pointer-events="none">${pts.map(([x, y], i) =>
+    `<circle cx="${x}" cy="${y}" r="3.2" fill="${i % 2 ? "#fff6d6" : t.neon}" class="chase" style="animation-delay:${(i % 4) * -0.3}s"/>`).join("")}</g>`;
+}
+
 /** The glass, the chute, the rail and the front panel, drawn over the toys. */
 export function cabinetFront(cab, skin = null) {
   const t = themeOf(cab, skin);
@@ -403,7 +434,9 @@ export function cabinetFront(cab, skin = null) {
       <text x="48" y="${BOX.floor + 39}" text-anchor="middle" font-size="11" font-weight="700" fill="${t.neon}" font-family="system-ui, sans-serif">LẤY QUÀ</text>
       <path d="M${BOX.divider + 22} ${BOX.floor + 34} h${BOX.width - BOX.divider - 44}" stroke="${t.neon}" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
     </g>
+    ${glassSvg()}
     <rect x="-12" y="-44" width="${BOX.width + 24}" height="${BOX.floor + 112}" rx="18" fill="none" stroke="${t.neon}" stroke-width="5" class="neon-frame"/>
+    ${marqueeBulbs(t)}
     <text x="${BOX.width / 2}" y="-12" text-anchor="middle" font-size="22" font-weight="800" fill="${t.neon}" class="neon-text" font-family="system-ui, sans-serif">${cab.name.toUpperCase()}</text>`;
 }
 

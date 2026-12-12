@@ -152,12 +152,21 @@ b, strong { font-weight: 600; }
 @keyframes pulse { to { opacity: .7; } }
 
 .machine { position: relative; width: 100%; max-width: 560px; }
+/* The cabinet throws its neon onto the floor and wall around it. */
+.machine::before {
+  content: ""; position: absolute; inset: -6% -14% -8%; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 30% at 50% 96%, color-mix(in srgb, var(--neon, #ffb347) 38%, transparent), transparent 70%),
+    radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--neon, #ffb347) 14%, transparent), transparent 72%);
+}
+
 #stage {
   display: block; width: 100%; height: auto; max-height: calc(100vh - 230px); touch-action: none;
-  background: #0a0712; border-radius: 20px; cursor: crosshair; user-select: none;
+  background: none; border-radius: 20px; cursor: crosshair; user-select: none;
 }
 
 .toy.held use { filter: drop-shadow(0 0 6px rgba(255, 255, 255, .6)); }
+.chase { animation: chase 1.2s steps(1) infinite; }
+@keyframes chase { 0% { opacity: 1; } 50% { opacity: .25; } }
 .bulb { animation: blink 1.6s infinite; }
 @keyframes blink { 50% { opacity: .35; } }
 .neon-frame { filter: drop-shadow(0 0 6px var(--neon)); }
