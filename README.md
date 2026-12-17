@@ -1,4 +1,18 @@
-# 🧸 Gắp Thú — Claw Machine
+<p align="center">
+  <img src="docs/banner.svg" alt="Gắp Thú Online" width="100%">
+</p>
+
+<p align="center">
+  <b>A claw-machine game in the arcade corners of a Vietnamese night market.</b>
+</p>
+
+<p align="center">
+  <img alt="dependencies" src="https://img.shields.io/badge/dependencies-0-3f9a2f?style=flat-square"> <img alt="tests" src="https://img.shields.io/badge/tests-58%20passing-3f9a2f?style=flat-square"> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES%20modules-f6c445?style=flat-square">
+</p>
+
+<p align="center">
+  <img src="docs/screens/play1.png" alt="Inside the night-market arcade" width="88%">
+</p>
 
 A claw-machine game for the browser, set in the arcade corners of a Vietnamese night market.
 Move the claw, drop it, and hope the plush holds on all the way to the chute. Toys pile up and
@@ -6,6 +20,18 @@ roll with real 2D physics, the claw swings on its cable, and a loose grip lets g
 
 Zero dependencies, no build step, no image files. Every toy, machine and the claw are drawn in
 SVG from code, and the sound is synthesised with WebAudio.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screens/title.png" alt="Title screen"><br><b>Title screen</b><br><sub>The first screen.</sub></td>
+    <td width="50%"><img src="docs/screens/play1.png" alt="The machine"><br><b>The machine</b><br><sub>Move the claw and drop it.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screens/play2.png" alt="In play"><br><b>In play</b><br><sub>A round under way.</sub></td>
+  </tr>
+</table>
 
 ## The machines
 
